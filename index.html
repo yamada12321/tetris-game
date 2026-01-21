@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>シンプルテトリス</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>テトリス</h1>
+        </div>
+        
+        <div class="game-wrapper">
+            <div class="main-content">
+                <canvas id="gameCanvas" width="240" height="384"></canvas>
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary">スタート</button>
+                    <button id="pauseBtn" class="btn btn-secondary" disabled>一時停止</button>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="info-box">
+                    <h3>スコア</h3>
+                    <div id="score" class="score-display">0</div>
+                </div>
+                
+                <div class="info-box">
+                    <h3>レベル</h3>
+                    <div id="level" class="level-display">1</div>
+                </div>
+                
+                <div class="info-box">
+                    <h3>消した行</h3>
+                    <div id="lines" class="lines-display">0</div>
+                </div>
+                
+                <div class="info-box">
+                    <h3>次のピース</h3>
+                    <canvas id="nextCanvas" width="100" height="100"></canvas>
+                </div>
+                
+                <div class="instructions">
+                    <h3>操作方法</h3>
+                    <p>← → : 移動</p>
+                    <p>↓ : 下移動</p>
+                    <p>Space : ドロップ</p>
+                    <p>Enter/W : 回転</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="gameOverModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>ゲームオーバー</h2>
+                <p>最終スコア: <span id="finalScore">0</span></p>
+                <button id="restartBtn" class="btn btn-primary">もう一度プレイ</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
